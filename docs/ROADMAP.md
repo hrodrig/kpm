@@ -2,8 +2,8 @@
 
 <a id="top"></a>
 
-Product path from scaffold through **v1.3.0** (planning). Behavior contract:
-[SPECIFICATIONS.md](../SPECIFICATIONS.md). Shipped history:
+Product path from scaffold through **v1.3.0** (shipped) and remaining audit.
+Behavior contract: [SPECIFICATIONS.md](../SPECIFICATIONS.md). Shipped history:
 [CHANGELOG.md](../CHANGELOG.md). Band plans (when needed): `docs/plan-X.Y.Z.md`.
 
 **v1.0 cut (decided):** tag `v1.0.0` only when CORE + adjacent
@@ -11,7 +11,7 @@ Product path from scaffold through **v1.3.0** (planning). Behavior contract:
 multi-sink, MCP stdio+HTTP, server embedded charts) are **stable and
 normative**. `kpm-selfhosted` (cron/Helm) is out of band — does not block 1.0.
 
-**Last reviewed:** 2026-11-21
+**Last reviewed:** 2026-12-08
 
 ---
 
@@ -22,7 +22,8 @@ normative**. `kpm-selfhosted` (cron/Helm) is out of band — does not block 1.0.
 | **0.2.x–0.9.x** | Core → Insights → Notify → MCP → Server → Scale → Honesty → Capacity truth + restore | shipped `v0.2.0`–`v0.9.0` |
 | **1.0.0** | Harden and tag; no new surface | shipped `v1.0.0` — [plan-1.0.0.md](./plan-1.0.0.md) |
 | **1.2.0** | Go 1.27.4 / MPTCP; store-backed members; per-container cards; take-home docs | shipped `v1.2.0` |
-| **Current** | **1.3.0** — post-1.2 audit harden `#171`–`#178` + serve UI `#168`/`#169` | [plan-1.3.0.md](./plan-1.3.0.md) |
+| **1.3.0** | Security/store/recommend harden `#171`–`#173` + serve UI `#168`/`#169` + supply-chain | shipped `v1.3.0` — [plan-1.3.0.md](./plan-1.3.0.md) |
+| **Current** | Remaining post-1.2 audit `#174`–`#178` | [plan-1.3.0.md](./plan-1.3.0.md) (open units) |
 
 Scale band detail: [plan-0.7.0.md](./plan-0.7.0.md) (`v0.7.0`).
 
@@ -58,7 +59,7 @@ flowchart LR
 | **1.1.0** | Liveness `GET /livez` (`/healthz` alias); Go 1.27.3 (`GO-2026-6809`) | **Shipped** `v1.1.0` |
 | **1.1.1** | MCP tool annotations; `golang.org/x/net` v0.62.0 (`GO-2026-6866` / `GO-2026-6860`) | **Shipped** `v1.1.1` |
 | **1.2.0** | Go 1.27.4 / MPTCP; store-backed members `#156`; per-container cards `#159`; take-home store docs | **Shipped** `v1.2.0` |
-| **1.3.0** | Post-1.2 audit `#171`–`#178` + serve UI sticky/metric `#168` + pressure badges `#169` | **Planning** — [plan-1.3.0.md](./plan-1.3.0.md) |
+| **1.3.0** | Security/store/recommend `#171`–`#173` + serve UI `#168`/`#169` + supply-chain; `#174`–`#178` deferred | **Shipped** `v1.3.0` — [plan-1.3.0.md](./plan-1.3.0.md) |
 
 [↑ Back to top](#top)
 
