@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Supply-chain:** pin `govulncheck@v1.10.0` and `anchore/grype@v0.122.1`; bump GoReleaser to **v2.20.3**.
+- **Sigstore bundle:** GoReleaser signs `checksums.txt` as `checksums.txt.sigstore.json` (`cosign sign-blob --bundle`) instead of legacy `.sig`/`.pem`.
+- **Verified install script:** add `scripts/install.sh` with fail-closed SHA-256 checksums and optional cosign bundle verify (gghstats/kwd pattern).
 - HTTP access control & server hardening: walk all `X-Forwarded-For` header
   lines right-to-left (`Header.Values`), bound `RateLimiter` buckets with
   `sync.Once` shutdown and run rate limiting before IP allowlist, clean paths

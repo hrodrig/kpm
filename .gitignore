@@ -37,6 +37,8 @@
 !contrib/**
 !docs/
 !docs/**
+!scripts/
+!scripts/**
 
 # Tests
 !e2e/
