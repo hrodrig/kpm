@@ -1,12 +1,12 @@
 # SPECIFICATIONS — kpm
 
-> **Status: normative — describes the `v1.2.0` tree.** Every section below is
+> **Status: normative — describes the `v1.3.0` tree.** Every section below is
 > implemented and must not regress without a CHANGELOG entry. The CLI surface and the
 > store schema are frozen at `1.0.0` (§2.5, §2.6). Bands: Core `v0.2.0`, Insights
 > `v0.3.0`, Notify `v0.4.0`, MCP `v0.5.0`, Server `v0.6.0`, Scale `v0.7.0`, Honesty
 > `v0.8.0`, capacity truth + `restore` `v0.9.0`, harden `v1.0.0`, liveness `/livez` `v1.1.0`,
 > MCP annotations + `x/net` v0.62.0 `v1.1.1`, Go 1.27.4 / MPTCP / per-container cards /
-> store-backed members `v1.2.0`.
+> store-backed members `v1.2.0`, audit harden + serve UI pressure + supply-chain `v1.3.0`.
 
 | Term | Meaning |
 |------|---------|
@@ -262,8 +262,13 @@ utilisation, never an interpolation. `percentile: 95` over 20 samples is the 19t
 input is `0`; `p` is clamped to `0..100`, and `p: 0` returns the minimum.
 
 **Both grains pool their samples before the percentile.** The workload grain keys on
-`owner_kind/owner_name/container`, so *every pod of that owner and container feeds the same sample
-set*; the pod grain keys on `namespace/pod/container`. A workload p95 is therefore the p95 of the
+`namespace/owner_kind/owner_name/container`, so *every pod of that owner and container within the
+same namespace feeds the same sample set* (matching `/api/v1/workloads` and preventing identically
+named workloads across different namespaces from colliding); the pod grain keys on
+`namespace/pod/container`. *(Migration note: stores written before v1.3.0 carry 3-part
+`owner_kind/owner_name/container` workload keys; `--score`, TUI, and analyze-local still match
+those historical rows via their stored `namespace` column, and the next `kpm recommend --record`
+writes the canonical 4-part key.)* A workload p95 is therefore the p95 of the
 pool, **not** the maximum of its pods' p95s — pooling can only pull a top order statistic down, and
 one bursty pod is diluted by its quieter siblings. Sizing an owner from the workload grain sizes the
 aggregate, not the worst pod; use the pod grain when a single pod drives the risk. A row's request,

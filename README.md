@@ -2,7 +2,7 @@
 
 <a id="top"></a>
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue)](https://github.com/hrodrig/kpm/releases)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/hrodrig/kpm/releases)
 [![GitHub release](https://img.shields.io/github/v/release/hrodrig/kpm)](https://github.com/hrodrig/kpm/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Go 1.27.4](https://img.shields.io/badge/Go-1.27.4-00ADD8.svg)](https://go.dev/dl/)
@@ -35,6 +35,18 @@ plus capacity/TUI and optional notify/MCP/**server charts** — see the SPEC.
 Bastion-first; in-cluster packaging later via
 **[kpm-selfhosted](https://github.com/hrodrig/kpm-selfhosted)** (same product vs
 operator split as [kwd](https://github.com/hrodrig/kwd) / [kzero](https://github.com/hrodrig/kzero) / [groot](https://github.com/hrodrig/groot)).
+
+### What’s new in 1.3 — Audit harden + serve UI pressure
+
+- **Security harden** — HTTP/MCP/notify access control, timeouts, CSP, secret redaction ([#171](https://github.com/hrodrig/kpm/issues/171)).
+- **Store integrity** — merge/restore/WAL/retention/`MaxScanRows` ceilings ([#172](https://github.com/hrodrig/kpm/issues/172)).
+- **Recommend fidelity** — namespace-scoped workload grain keys + sampling/scoring fixes ([#173](https://github.com/hrodrig/kpm/issues/173)).
+- **Analyze-local UI** — sticky toolbar + CPU|Mem metric control ([#168](https://github.com/hrodrig/kpm/issues/168)); util pressure badges ([#169](https://github.com/hrodrig/kpm/issues/169)).
+- **Supply-chain** — sigstore bundle for `checksums.txt`, verified `scripts/install.sh`, scanner/GoReleaser pins.
+
+Contract: **[SPECIFICATIONS.md](SPECIFICATIONS.md)** · band: **[plan-1.3.0](docs/plan-1.3.0.md)** · path: **[ROADMAP](docs/ROADMAP.md)**.
+
+Remaining audit items `#174`–`#178` stay open for a follow-up band.
 
 ### What’s new in 1.2 — Toolchain and analyze-local grain
 
@@ -169,6 +181,7 @@ shipped list: **[CHANGELOG](CHANGELOG.md)**
 ## Table of contents
 
 - [Early development disclaimer](#early-development-disclaimer)
+- [What’s new in 1.3](#whats-new-in-13--audit-harden--serve-ui-pressure)
 - [What’s new in 1.2](#whats-new-in-12--toolchain-and-analyze-local-grain)
 - [What’s new in 1.1](#whats-new-in-11--liveness)
 - [What’s new in 1.0](#whats-new-in-10--harden)
@@ -180,6 +193,7 @@ shipped list: **[CHANGELOG](CHANGELOG.md)**
 - [Compared to similar tools](#compared-to-similar-tools)
 - [Status](#status)
 - [Roadmap](#roadmap)
+- [Install](#install)
 - [Quick start](#quick-start)
 - [TCP listeners and MPTCP](#tcp-listeners-and-mptcp)
 - [Development](#development)
@@ -262,6 +276,30 @@ The matrix, what kpm is not, and when to leave it are in **[docs/compare.md](doc
 
 Path to **v1.0.0** (full SPEC stack): **[docs/ROADMAP.md](docs/ROADMAP.md)**.  
 Core band plan: **[docs/plan-0.2.0.md](docs/plan-0.2.0.md)**.
+
+[↑ Back to top](#top)
+
+---
+
+## Install
+
+**Verified install script** (checksums fail-closed; cosign verifies `checksums.txt.sigstore.json` when available — requires a release that publishes the sigstore bundle):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hrodrig/kpm/main/scripts/install.sh | sh
+# pin: VERSION=v1.3.0 sh install.sh
+# custom bin dir: BINDIR=~/bin sh scripts/install.sh
+```
+
+Requires `curl` or `wget`, plus `sha256sum`/`shasum`. Cosign is optional but recommended for authenticity.
+
+**Homebrew:** `brew install --cask hrodrig/kpm/kpm` ([homebrew-kpm](https://github.com/hrodrig/homebrew-kpm)).
+
+**From source:**
+
+```bash
+go install github.com/hrodrig/kpm/cmd/kpm@latest
+```
 
 [↑ Back to top](#top)
 

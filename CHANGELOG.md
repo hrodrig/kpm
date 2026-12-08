@@ -7,6 +7,71 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-08
+
+### Security
+
+- **Supply-chain:** pin `govulncheck@v1.10.0` and `anchore/grype@v0.122.1`; bump GoReleaser to **v2.20.3**.
+- **Sigstore bundle:** GoReleaser signs `checksums.txt` as `checksums.txt.sigstore.json` (`cosign sign-blob --bundle`) instead of legacy `.sig`/`.pem`.
+- **Verified install script:** add `scripts/install.sh` with fail-closed SHA-256 checksums and optional cosign bundle verify (gghstats/kwd pattern).
+- HTTP access control & server hardening: walk all `X-Forwarded-For` header
+  lines right-to-left (`Header.Values`), bound `RateLimiter` buckets with
+  `sync.Once` shutdown and run rate limiting before IP allowlist, clean paths
+  before `/static/` skip matching, reject `Host: 0.0.0.0`/empty `Host` and
+  non-`http(s)` `Origin` schemes in `BrowserGuard`, and set `IdleTimeout` +
+  `MaxHeaderBytes` on `http.Server` ([#171](https://github.com/hrodrig/kpm/issues/171)).
+- MCP hardening: cap `summarize_window` scans (`store.MaxScanRows` fail-closed,
+  90d max span, 15s read timeout, `until >= since`) and configure Streamable
+  HTTP `SessionTimeout` (30m) while delegating loopback host checks to
+  `BrowserGuard` for `allowed_hosts` reverse proxies ([#171](https://github.com/hrodrig/kpm/issues/171)).
+- Notification sinks: redact webhook/Slack secret URLs from `*url.Error`
+  messages, refuse HTTP redirects, and validate `http`/`https` schemes at
+  startup and send time ([#171](https://github.com/hrodrig/kpm/issues/171)).
+- Analyze-local server & UI: bound `/api/v1/live`, `/status`, `/nodes`,
+  `/recommendations`, and `/export/patch` with read timeouts; externalize theme
+  init to `/static/theme-init.js` and send strict CSP, `X-Frame-Options: DENY`,
+  `X-Content-Type-Options: nosniff`, and `Referrer-Policy: no-referrer`
+  ([#171](https://github.com/hrodrig/kpm/issues/171)).
+
+### Added
+
+- Analyze-local UI: sticky toolbar/filters, labeled **CPU | Mem** and **util | vs
+  request** metric segments with `localStorage` persistence
+  ([#168](https://github.com/hrodrig/kpm/issues/168)).
+- Analyze-local util cards: **above request** / **near limit** pressure badges
+  from max and sustained util vs req/lim (independent of rightsizing)
+  ([#169](https://github.com/hrodrig/kpm/issues/169)).
+
+### Changed
+
+- Recommend filter placeholders read **CPU recommend** / **Mem recommend** so
+  they are not confused with the chart metric control (#168).
+
+### Fixed
+
+- Recommendations, scoring, and sampling fidelity: namespace-scope workload
+  grain keys (`namespace/owner_kind/owner_name/container`, matching
+  `/api/v1/workloads`; legacy 3-part pre-1.3 rows remain readable via their
+  stored `namespace` column), index `ScoreCalibration` in `O(S)` while honoring
+  stored per-snapshot `percentile` and CLI `--namespace`/`--workload` filters,
+  guard IEEE-754 ceil overshoot / `NaN` / `int64` overflow in `recommend` math,
+  validate DNS-1123 names after `stripReplicaSetHash` and clamp/format sub-MiB
+  `MemQuantity`, skip containers absent from `PodMetrics` instead of writing
+  synthetic `0` utilization, prefer `Controller: true` in `ownerRef`, fix the
+  `onSampleFailFn` data race and typed-nil Kubernetes adapter panics,
+  deduplicate `scope.namespaces`, and paginate CoreV1 Pod/Node `List` calls
+  ([#173](https://github.com/hrodrig/kpm/issues/173)).
+- SQLite store merge, restore, and retention integrity: preserve `taints` and
+  `unschedulable` in `Store.MergeFrom`, pin `*sql.Conn` for `TEMP TABLE`
+  staging, normalize legacy RFC3339 timestamps on merge, snapshot WAL-mode
+  sources via `VACUUM INTO` in `RestoreReplace` and stage `Backup` inside a
+  private `0700` dir before `0600` rename, avoid `chmod 0700` on pre-existing
+  parent directories in `Store.Open`, surface DB/context errors from
+  `LatestNodeSnapshots`, tie-break `LatestRecommendations` by `MAX(id)`, prune
+  `recommendations` and `node_snapshots` during retention, enforce `MaxScanRows`
+  fail-closed in `ListRecords(Limit=0)`, and honor `Limit`/`Newest` in `Export`
+  ([#172](https://github.com/hrodrig/kpm/issues/172)).
+
 ## [1.2.0] - 2026-11-14
 
 ### Security
@@ -518,7 +583,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README family header (badges, nav, disclaimer, Related tools) + overview Mermaid.
 - `.gitignore`: drop duplicate `!.goreleaser.yaml` whitelist entry.
 
-[Unreleased]: https://github.com/hrodrig/kpm/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/hrodrig/kpm/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/hrodrig/kpm/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/hrodrig/kpm/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/hrodrig/kpm/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/hrodrig/kpm/compare/v1.0.0...v1.1.0

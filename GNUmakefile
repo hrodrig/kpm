@@ -14,9 +14,9 @@ COVERAGE_MIN ?= 80
 GOBIN    ?= $(shell go env GOPATH)/bin
 # Pinned scanners. `make lint` and `make security` install these. A moving
 # @latest is a supply-chain input, so the version lives here and CI calls it.
-GOVULNCHECK_VERSION := v1.9.0
+GOVULNCHECK_VERSION := v1.10.0
 GOCYCLO_VERSION := v0.6.0
-GRYPE_VERSION := v0.121.1
+GRYPE_VERSION := v0.122.1
 VERSION  ?= $(shell v=$$(cat VERSION 2>/dev/null | tr -d '\n\r'); [ -n "$$v" ] && echo "v$$v" || echo "v0.0.0")
 COMMIT   := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 BRANCH   := $(shell b=$$(git rev-parse --abbrev-ref HEAD 2>/dev/null); [ -n "$$b" ] && [ "$$b" != "HEAD" ] && echo "$$b" || echo "unknown")
