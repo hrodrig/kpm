@@ -20,6 +20,11 @@ as `docs/` in [kwd](https://github.com/hrodrig/kwd).
 | [kpm-flow-diagram.png](./kpm-flow-diagram.png) | README — sample → SQLite → facades |
 | [demo.tape](./demo.tape) → [demo.gif](./demo.gif) | VHS terminal demo; re-record on VERSION bump |
 
+From the repository root (same family pattern as gghstats/pgwd):
+
 ```bash
-make build && export PATH="$(pwd)/bin:$$PATH" && bash -c "vhs docs/demo.tape"
+make install
+PATH="$(go env GOPATH)/bin:$PATH" bash -c "vhs docs/demo.tape"
 ```
+
+Use `bash -c` so the recorder does not inherit zsh/Oh My Zsh. Prepend `$(go env GOPATH)/bin` so a stale Homebrew binary does not shadow the VERSION build. Do not record absolute machine paths (`$HOME`, `GOPATH`, `pwd`).
