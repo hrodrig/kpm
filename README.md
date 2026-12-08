@@ -180,6 +180,7 @@ shipped list: **[CHANGELOG](CHANGELOG.md)**
 - [Compared to similar tools](#compared-to-similar-tools)
 - [Status](#status)
 - [Roadmap](#roadmap)
+- [Install](#install)
 - [Quick start](#quick-start)
 - [TCP listeners and MPTCP](#tcp-listeners-and-mptcp)
 - [Development](#development)
@@ -262,6 +263,30 @@ The matrix, what kpm is not, and when to leave it are in **[docs/compare.md](doc
 
 Path to **v1.0.0** (full SPEC stack): **[docs/ROADMAP.md](docs/ROADMAP.md)**.  
 Core band plan: **[docs/plan-0.2.0.md](docs/plan-0.2.0.md)**.
+
+[↑ Back to top](#top)
+
+---
+
+## Install
+
+**Verified install script** (checksums fail-closed; cosign verifies `checksums.txt.sigstore.json` when available — requires a release that publishes the sigstore bundle):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hrodrig/kpm/main/scripts/install.sh | sh
+# pin: VERSION=v1.2.0 sh install.sh
+# custom bin dir: BINDIR=~/bin sh scripts/install.sh
+```
+
+Requires `curl` or `wget`, plus `sha256sum`/`shasum`. Cosign is optional but recommended for authenticity.
+
+**Homebrew:** `brew install --cask hrodrig/kpm/kpm` ([homebrew-kpm](https://github.com/hrodrig/homebrew-kpm)).
+
+**From source:**
+
+```bash
+go install github.com/hrodrig/kpm/cmd/kpm@latest
+```
 
 [↑ Back to top](#top)
 
