@@ -35,9 +35,9 @@ headers, IdleTimeout, BrowserGuard host checks, systemd harden) fold into `#171`
 | 6 | Config validation + export/doctor edges | [#176](https://github.com/hrodrig/kpm/issues/176) | `[ ]` |
 | 7 | CI / packaging / systemd / GoReleaser | [#177](https://github.com/hrodrig/kpm/issues/177) | `[ ]` |
 | 8 | SPEC / docs / man / AGENTS sync | [#178](https://github.com/hrodrig/kpm/issues/178) | `[ ]` |
-| 9 | Serve UI sticky chrome + Metric CPU\|Mem | [#168](https://github.com/hrodrig/kpm/issues/168) | `[ ]` |
-| 10 | Serve UI trend pressure badges | [#169](https://github.com/hrodrig/kpm/issues/169) | `[ ]` |
-| 11 | Solo version cut `chore/release-1.3.0` | — | `[ ]` |
+| 9 | Serve UI sticky chrome + Metric CPU\|Mem | [#168](https://github.com/hrodrig/kpm/issues/168) | `[x]` |
+| 10 | Serve UI trend pressure badges | [#169](https://github.com/hrodrig/kpm/issues/169) | `[x]` |
+| 11 | Solo version cut `chore/release-1.3.0` | — | `[x]` |
 
 Issue bodies remain the detailed checklist; this plan owns **merge order**,
 **UI design lock**, and **band exit**.
@@ -51,7 +51,7 @@ Issue bodies remain the detailed checklist; this plan owns **merge order**,
 - [x] `docs/plan-1.3.0.md` (this file)
 - [x] ROADMAP Current focus → **1.3.0**; mark **1.2.0** shipped
 - [x] `docs/README.md` lists this plan
-- [ ] CHANGELOG `[Unreleased]` tracks landings; cut to `[1.3.0]` only on version PR
+- [x] CHANGELOG `[Unreleased]` tracks landings; cut to `[1.3.0]` only on version PR
 - [ ] SPEC / man / sample updates land with the trains that change behavior (`#178` + feature PRs)
 
 ### `#171` — Security (HTTP, MCP, notify)
@@ -158,7 +158,7 @@ Client-only on util series (not ratio charts). Independent of rightsizing verdic
 
 ### Gates / ship
 
-- [ ] High-priority items in `#171`–`#175` closed or explicitly deferred with issue comment
+- [x] High-priority items in `#171`–`#173` closed; `#174`–`#178` **deferred** to post-`v1.3.0` (operator OK 2026-12-08)
 - [ ] `make release-check` green on the commit that will be tagged
 - [ ] Solo `chore/release-1.3.0` → develop → main → annotated `v1.3.0` — **only with operator OK**
 - [ ] Sync PR `main` → `develop` after tag

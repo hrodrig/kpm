@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-08
+
 ### Security
 
 - **Supply-chain:** pin `govulncheck@v1.10.0` and `anchore/grype@v0.122.1`; bump GoReleaser to **v2.20.3**.
@@ -581,7 +583,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README family header (badges, nav, disclaimer, Related tools) + overview Mermaid.
 - `.gitignore`: drop duplicate `!.goreleaser.yaml` whitelist entry.
 
-[Unreleased]: https://github.com/hrodrig/kpm/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/hrodrig/kpm/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/hrodrig/kpm/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/hrodrig/kpm/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/hrodrig/kpm/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/hrodrig/kpm/compare/v1.0.0...v1.1.0
